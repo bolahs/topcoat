@@ -8,12 +8,12 @@ use super::PackageArg;
 pub struct ListCommand {
     /// Limit the listing to a single named registry
     #[arg(short, long)]
-    registry: Option<String>,
+    pub registry: Option<String>,
     /// Only show components that are installed
     #[arg(short, long)]
-    installed: bool,
+    pub installed: bool,
     #[command(flatten)]
-    package: PackageArg,
+    pub package: PackageArg,
 }
 
 impl ListCommand {

@@ -23,24 +23,24 @@ use crate::{common::format, fmt::error::Error};
 pub struct FmtCommand {
     #[arg(long)]
     /// If specified, reads the standard input and formats to standard output.
-    stdin: bool,
+    pub stdin: bool,
 
     /// Check formatting without writing files or emitting formatted source.
     #[arg(long)]
-    check: bool,
+    pub check: bool,
 
     /// Run rustfmt before formatting macro bodies. Requires rustfmt on PATH.
     #[arg(long)]
-    rustfmt: bool,
+    pub rustfmt: bool,
 
     /// Comma-separated list of macro names to register and format.
     ///
     /// Defaults to all supported macros. Only macro invocations whose name
     /// appears in this list will have their bodies formatted.
     #[arg(long, value_delimiter = ',')]
-    macros: Option<Vec<String>>,
+    pub macros: Option<Vec<String>>,
 
-    files: Vec<String>,
+    pub files: Vec<String>,
 }
 
 impl FmtCommand {

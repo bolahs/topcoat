@@ -28,7 +28,7 @@ use crate::common::cargo::{BuildFlags, BuildOpts};
 #[derive(Args)]
 pub struct DevCommand {
     #[command(flatten)]
-    build: BuildFlags,
+    pub build: BuildFlags,
 }
 
 impl DevCommand {

@@ -22,13 +22,13 @@ use super::{PathFilter, existing_paths};
 /// Moving a file or a directory of files into a package also counts as adding files,
 /// even if they were there before.
 pub struct NewFiles {
-    filter: Arc<PathFilter>,
+    pub filter: Arc<PathFilter>,
     /// Paths known to exist from the initial scan and later events.
-    known: HashSet<PathBuf>,
-    packages: Vec<Package>,
+    pub known: HashSet<PathBuf>,
+    pub packages: Vec<Package>,
     /// Source roots touched by this tracker and their new modification times. Used to
     /// ignore the resulting events.
-    touched: HashMap<PathBuf, SystemTime>,
+    pub touched: HashMap<PathBuf, SystemTime>,
 }
 
 impl NewFiles {

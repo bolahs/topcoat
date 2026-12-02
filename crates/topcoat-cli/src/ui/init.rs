@@ -11,13 +11,13 @@ use crate::common::prompt;
 pub struct InitCommand {
     /// Base directory for component install output (defaults to `src/components`)
     #[arg(short, long)]
-    components_dir: Option<PathBuf>,
+    pub components_dir: Option<PathBuf>,
     /// Theme to install; when omitted, the sole theme is used, or you are
     /// prompted to choose when several are available
     #[arg(short, long)]
-    theme: Option<String>,
+    pub theme: Option<String>,
     #[command(flatten)]
-    package: PackageArg,
+    pub package: PackageArg,
 }
 
 impl InitCommand {

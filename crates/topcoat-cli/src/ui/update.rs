@@ -12,21 +12,21 @@ use super::PackageArg;
 pub struct UpdateCommand {
     /// Names of the components to update (defaults to the theme and every
     /// installed component)
-    components: Vec<String>,
+    pub components: Vec<String>,
     /// Update the theme, alone or along with the named components
     #[arg(short, long)]
-    theme: bool,
+    pub theme: bool,
     /// Show what would happen without writing any file
     #[arg(long)]
-    dry_run: bool,
+    pub dry_run: bool,
     /// Merge even if the git repository has uncommitted changes
     #[arg(long)]
-    allow_dirty: bool,
+    pub allow_dirty: bool,
     /// Merge even if the package is not in a git repository
     #[arg(long)]
-    allow_no_vcs: bool,
+    pub allow_no_vcs: bool,
     #[command(flatten)]
-    package: PackageArg,
+    pub package: PackageArg,
 }
 
 impl UpdateCommand {

@@ -27,18 +27,18 @@ use crate::common::prompt;
 #[derive(Args)]
 pub struct NewCommand {
     /// Directory to create the application in (asked for if omitted)
-    path: Option<PathBuf>,
+    pub path: Option<PathBuf>,
     /// Cargo package name (defaults to the directory name)
     #[arg(long)]
-    name: Option<String>,
+    pub name: Option<String>,
     /// Never ask questions; fail if a choice is missing
     #[arg(long)]
-    no_interactive: bool,
+    pub no_interactive: bool,
     /// Do not initialize a Git repository
     #[arg(long)]
-    no_git: bool,
+    pub no_git: bool,
     #[command(flatten)]
-    choices: ChoiceArgs,
+    pub choices: ChoiceArgs,
 }
 
 impl NewCommand {

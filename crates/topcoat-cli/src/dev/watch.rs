@@ -39,15 +39,15 @@ pub enum Change {
 /// Skips hidden paths, ignored files, editor temporary files and Cargo build output.
 /// Adding a file triggers a package rebuild through [`NewFiles`].
 pub struct SourceWatcher {
-    watcher: notify::RecommendedWatcher,
-    events: mpsc::UnboundedReceiver<Change>,
+    pub watcher: notify::RecommendedWatcher,
+    pub events: mpsc::UnboundedReceiver<Change>,
     /// Set when a change has been consumed from `events` but not yet
     /// reported, because [`Self::changed`] was cancelled mid-debounce.
-    pending: Option<Change>,
-    roots: Vec<PathBuf>,
+    pub pending: Option<Change>,
+    pub roots: Vec<PathBuf>,
     /// Subdirectories of the roots currently under a recursive watch.
-    watched: HashSet<PathBuf>,
-    filter: Arc<PathFilter>,
+    pub watched: HashSet<PathBuf>,
+    pub filter: Arc<PathFilter>,
 }
 
 impl SourceWatcher {
@@ -161,10 +161,10 @@ impl SourceWatcher {
 struct WatchPlan {
     /// The manifest directory of every local package plus the workspace
     /// root, minus roots contained in another root.
-    roots: Vec<PathBuf>,
-    filter: PathFilter,
+    pub roots: Vec<PathBuf>,
+    pub filter: PathFilter,
     /// Packages whose source roots need to be touched when files are added.
-    packages: Vec<Package>,
+    pub packages: Vec<Package>,
 }
 
 impl WatchPlan {
@@ -225,15 +225,15 @@ impl WatchPlan {
 }
 
 /// Decides which filesystem paths are relevant to a rebuild.
-struct PathFilter {
+pub struct PathFilter {
     /// The watched roots; the hidden-entry check applies only to path
     /// components below a root, since the root's own path may legitimately
     /// contain hidden components.
-    roots: Vec<PathBuf>,
+    pub roots: Vec<PathBuf>,
     /// The Cargo target directory, excluded to prevent build output from triggering
     /// another rebuild.
-    target_dir: Option<PathBuf>,
-    matchers: Vec<Gitignore>,
+    pub target_dir: Option<PathBuf>,
+    pub matchers: Vec<Gitignore>,
 }
 
 impl PathFilter {

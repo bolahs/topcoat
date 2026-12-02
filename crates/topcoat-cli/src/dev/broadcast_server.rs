@@ -55,8 +55,8 @@ impl Event {
 /// connected clients.
 #[derive(Clone)]
 pub struct EventBus {
-    tx: Arc<broadcast::Sender<Event>>,
-    status: Arc<Mutex<Option<Event>>>,
+    pub tx: Arc<broadcast::Sender<Event>>,
+    pub status: Arc<Mutex<Option<Event>>>,
 }
 
 impl EventBus {

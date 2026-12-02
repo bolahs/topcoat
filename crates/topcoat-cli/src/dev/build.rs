@@ -35,8 +35,8 @@ pub struct BuildOutput {
 /// A snapshot used to compare a build with the running application's build.
 #[derive(PartialEq)]
 pub struct BuildStamp {
-    executable: ExecutableStamp,
-    manifest: Vec<u8>,
+    pub executable: ExecutableStamp,
+    pub manifest: Vec<u8>,
 }
 
 impl BuildStamp {
@@ -57,7 +57,7 @@ impl BuildStamp {
 /// Prefer [`Self::cancel`] when the caller must wait for the task to release the
 /// terminal.
 pub struct BuildTask {
-    handle: JoinHandle<Option<BuildOutput>>,
+    pub handle: JoinHandle<Option<BuildOutput>>,
 }
 
 impl BuildTask {

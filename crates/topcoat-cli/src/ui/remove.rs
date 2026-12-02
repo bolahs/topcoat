@@ -8,12 +8,12 @@ use super::PackageArg;
 pub struct RemoveCommand {
     /// Names of the components to remove
     #[arg(required = true)]
-    components: Vec<String>,
+    pub components: Vec<String>,
     /// Registry the components were added from (searched across all if omitted)
     #[arg(short, long)]
-    registry: Option<String>,
+    pub registry: Option<String>,
     #[command(flatten)]
-    package: PackageArg,
+    pub package: PackageArg,
 }
 
 impl RemoveCommand {

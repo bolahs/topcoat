@@ -9,19 +9,19 @@ use crate::common::prompt;
 pub struct AddCommand {
     /// Names of the components to add (e.g. `button card`)
     #[arg(required_unless_present = "all", conflicts_with = "all")]
-    components: Vec<String>,
+    pub components: Vec<String>,
     /// Add every component the registry offers, skipping those already
     /// installed (combine with `--overwrite` to replace them too)
     #[arg(short, long)]
-    all: bool,
+    pub all: bool,
     /// Registry crate to add from (defaults to the built-in default registry)
     #[arg(short, long)]
-    registry: Option<String>,
+    pub registry: Option<String>,
     /// Overwrite the component file if it already exists
     #[arg(short, long)]
-    overwrite: bool,
+    pub overwrite: bool,
     #[command(flatten)]
-    package: PackageArg,
+    pub package: PackageArg,
 }
 
 impl AddCommand {

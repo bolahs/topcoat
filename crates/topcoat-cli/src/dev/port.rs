@@ -8,7 +8,7 @@ const DEFAULT_HOST: &str = "127.0.0.1";
 const DEFAULT_PORT: u16 = 3000;
 
 /// The host and port the application should bind.
-pub(crate) struct Address {
+pub struct Address {
     pub host: String,
     pub port: u16,
 }

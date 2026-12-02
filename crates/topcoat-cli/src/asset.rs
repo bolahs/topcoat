@@ -1,6 +1,6 @@
-mod bundle;
-mod clean;
-mod list;
+pub mod bundle;
+pub mod clean;
+pub mod list;
 
 pub(crate) use bundle::run_bundle;
 use clap::{Args, Subcommand};
@@ -12,11 +12,11 @@ const CACHE_SCOPE: &str = "assets";
 #[derive(Args)]
 pub struct AssetCommand {
     #[command(subcommand)]
-    command: AssetSubcommand,
+    pub command: AssetSubcommand,
 }
 
 #[derive(Subcommand)]
-enum AssetSubcommand {
+pub enum AssetSubcommand {
     /// List all asset paths embedded in the binary produced by cargo
     List(list::ListArgs),
     /// Bundle all assets embedded in the binary into a directory

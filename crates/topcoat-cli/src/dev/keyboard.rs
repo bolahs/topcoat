@@ -9,7 +9,7 @@ use tokio::sync::mpsc;
 /// remains pending.
 pub struct Keyboard {
     /// `None` when there is no terminal to read keys from.
-    presses: Option<mpsc::UnboundedReceiver<()>>,
+    pub presses: Option<mpsc::UnboundedReceiver<()>>,
 }
 
 impl Keyboard {

@@ -13,7 +13,7 @@ use super::port::Address;
 /// Inherits terminal input and output. Receives the dev server URL through
 /// `TOPCOAT_DEV_URL` for readiness notifications and page updates.
 pub struct AppServer {
-    child: Child,
+    pub child: Child,
 }
 
 impl AppServer {
