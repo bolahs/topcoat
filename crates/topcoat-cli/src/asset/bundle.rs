@@ -12,11 +12,11 @@ use crate::common::cargo::{BuildFlags, BuildOpts, Metadata};
 #[derive(Args)]
 pub struct BundleArgs {
     #[command(flatten)]
-    build: BuildFlags,
+    pub build: BuildFlags,
     /// Output directory for the bundle (defaults to an `assets` directory
     /// next to the built executable)
     #[arg(short, long)]
-    out: Option<PathBuf>,
+    pub out: Option<PathBuf>,
 }
 
 pub(super) async fn run(args: BundleArgs) {
