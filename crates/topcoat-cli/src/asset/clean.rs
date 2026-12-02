@@ -6,7 +6,7 @@ use console::style;
 use super::{CACHE_SCOPE, OUT_SUBDIR};
 
 #[derive(Args)]
-pub(super) struct CleanArgs {
+pub struct CleanArgs {
     /// Asset bundle directory to remove (defaults to every bundle in the
     /// cargo target directory)
     #[arg(short, long)]

@@ -9,7 +9,7 @@ use super::PackageArg;
     clippy::struct_excessive_bools,
     reason = "each bool is a command-line switch"
 )]
-pub(super) struct UpdateCommand {
+pub struct UpdateCommand {
     /// Names of the components to update (defaults to the theme and every
     /// installed component)
     components: Vec<String>,

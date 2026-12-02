@@ -10,7 +10,7 @@ use super::{CACHE_SCOPE, OUT_SUBDIR};
 use crate::common::cargo::{BuildFlags, BuildOpts, Metadata};
 
 #[derive(Args)]
-pub(super) struct BundleArgs {
+pub struct BundleArgs {
     #[command(flatten)]
     build: BuildFlags,
     /// Output directory for the bundle (defaults to an `assets` directory

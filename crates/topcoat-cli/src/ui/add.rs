@@ -6,7 +6,7 @@ use super::PackageArg;
 use crate::common::prompt;
 
 #[derive(Args)]
-pub(super) struct AddCommand {
+pub struct AddCommand {
     /// Names of the components to add (e.g. `button card`)
     #[arg(required_unless_present = "all", conflicts_with = "all")]
     components: Vec<String>,

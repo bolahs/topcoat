@@ -5,7 +5,7 @@ use topcoat_ui::manage::{self, InstallStatus, Package};
 use super::PackageArg;
 
 #[derive(Args)]
-pub(super) struct ListCommand {
+pub struct ListCommand {
     /// Limit the listing to a single named registry
     #[arg(short, long)]
     registry: Option<String>,

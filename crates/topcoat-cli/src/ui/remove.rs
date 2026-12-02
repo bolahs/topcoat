@@ -5,7 +5,7 @@ use topcoat_ui::manage::{self, Package};
 use super::PackageArg;
 
 #[derive(Args)]
-pub(super) struct RemoveCommand {
+pub struct RemoveCommand {
     /// Names of the components to remove
     #[arg(required = true)]
     components: Vec<String>,

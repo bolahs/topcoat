@@ -1,12 +1,12 @@
 #![cfg_attr(docsrs, feature(doc_cfg))]
 
-mod asset;
-mod common;
-mod dev;
-mod fmt;
-mod l10n;
-mod new;
-mod ui;
+pub mod asset;
+pub mod common;
+pub mod dev;
+pub mod fmt;
+pub mod l10n;
+pub mod new;
+pub mod ui;
 
 use clap::{Parser, Subcommand};
 
@@ -14,7 +14,7 @@ use clap::{Parser, Subcommand};
 #[command(name = "topcoat", version)]
 pub struct TopcoatCli {
     #[command(subcommand)]
-    command: Command,
+    pub command: Command,
 }
 
 impl TopcoatCli {
@@ -31,7 +31,7 @@ impl TopcoatCli {
 }
 
 #[derive(Subcommand)]
-enum Command {
+pub enum Command {
     /// Create a new Topcoat application
     New(new::NewCommand),
     /// Start a development server

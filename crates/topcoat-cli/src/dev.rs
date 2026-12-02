@@ -4,13 +4,13 @@
 //! failed. A successful build replaces it only if the executable or asset bundle
 //! changed, or the user requested a manual rebuild.
 
-mod app_server;
-mod broadcast_server;
-mod build;
-mod keyboard;
-mod port;
-mod spinner;
-mod watch;
+pub mod app_server;
+pub mod broadcast_server;
+pub mod build;
+pub mod keyboard;
+pub mod port;
+pub mod spinner;
+pub mod watch;
 
 use std::path::Path;
 

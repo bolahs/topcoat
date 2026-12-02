@@ -6,11 +6,11 @@ use clap::{Args, Subcommand};
 #[derive(Args)]
 pub struct L10nCommand {
     #[command(subcommand)]
-    command: L10nSubcommand,
+    pub command: L10nSubcommand,
 }
 
 #[derive(Subcommand)]
-enum L10nSubcommand {
+pub enum L10nSubcommand {
     /// Check Fluent translations used by the compiled app
     Check(check::CheckArgs),
 }

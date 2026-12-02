@@ -1,19 +1,19 @@
-mod add;
-mod init;
-mod list;
-mod remove;
-mod update;
+pub mod add;
+pub mod init;
+pub mod list;
+pub mod remove;
+pub mod update;
 
 use clap::{Args, Subcommand};
 
 #[derive(Args)]
 pub struct UiCommand {
     #[command(subcommand)]
-    command: UiSubcommand,
+    pub command: UiSubcommand,
 }
 
 #[derive(Subcommand)]
-enum UiSubcommand {
+pub enum UiSubcommand {
     /// Set up the package's install state (run before adding components)
     Init(init::InitCommand),
     /// Add a premade UI component to your package
@@ -40,7 +40,7 @@ impl UiCommand {
 
 /// Selects the Cargo package whose UI components will be managed.
 #[derive(Args)]
-struct PackageArg {
+pub struct PackageArg {
     /// Package to operate on, by name (like `cargo -p`); its root holds
     /// `components.toml` (defaults to the package containing the current
     /// directory)

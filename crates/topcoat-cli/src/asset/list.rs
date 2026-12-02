@@ -3,7 +3,7 @@ use clap::Args;
 use crate::common::cargo::{BuildFlags, BuildOpts};
 
 #[derive(Args)]
-pub(super) struct ListArgs {
+pub struct ListArgs {
     #[command(flatten)]
     build: BuildFlags,
 }

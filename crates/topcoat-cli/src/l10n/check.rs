@@ -13,7 +13,7 @@ use topcoat_l10n::{Check, Location, NamespaceCheck, Severity};
 use crate::common::cargo::{BuildFlags, BuildOpts};
 
 #[derive(Args)]
-pub(super) struct CheckArgs {
+pub struct CheckArgs {
     #[command(flatten)]
     build: BuildFlags,
 }

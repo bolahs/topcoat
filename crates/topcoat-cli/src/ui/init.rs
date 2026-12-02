@@ -8,7 +8,7 @@ use super::PackageArg;
 use crate::common::prompt;
 
 #[derive(Args)]
-pub(super) struct InitCommand {
+pub struct InitCommand {
     /// Base directory for component install output (defaults to `src/components`)
     #[arg(short, long)]
     components_dir: Option<PathBuf>,

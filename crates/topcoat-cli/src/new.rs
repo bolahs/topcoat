@@ -1,15 +1,15 @@
-mod choice;
-mod generate;
-mod git;
-mod input;
-mod manifest;
-mod name;
-mod options;
-mod plan;
-mod publish;
+pub mod choice;
+pub mod generate;
+pub mod git;
+pub mod input;
+pub mod manifest;
+pub mod name;
+pub mod options;
+pub mod plan;
+pub mod publish;
 #[cfg(test)]
-mod temp_dir;
-mod wizard;
+pub mod temp_dir;
+pub mod wizard;
 
 use std::path::{Path, PathBuf};
 
