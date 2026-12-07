@@ -31,11 +31,12 @@ impl Asset {
     #[must_use]
     pub fn expand(&self, call_site: &CallSite) -> TokenStream {
         let (path, location, error) = match self.locate(call_site) {
-            Ok((path, location)) => (path, location, None),
+            Ok((path, location)) => (path, location.split("/").last().unwrap_or_else(|| "").to_string(), None),
             Err(error) => (String::new(), String::new(), Some(error.to_compile_error())),
         };
+      
         let fields = self.options.iter().map(Self::option_field);
-        quote! {{
+        let out = quote! {{
             #error
             #[allow(clippy::needless_update)]
             const OPTIONS: #topcoat_asset::AssetOptions = #topcoat_asset::AssetOptions {
@@ -49,8 +50,11 @@ impl Asset {
             );
             const LEN: usize = #topcoat_asset::RawAsset::encoded_len(#path, &OPTIONS);
             static ENCODED: [u8; LEN] = #topcoat_asset::RawAsset::encode(ID, #path, &OPTIONS);
+           
             #topcoat_asset::Asset::new(&ENCODED)
-        }}
+        }};
+        println!("\n\n OUT: {} \n\n", &out);
+        out
     }
 
     /// The option as a field of an `AssetOptions` struct literal.
